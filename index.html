@@ -7,16 +7,38 @@
   <meta name="description" content="Public Eye Films">
   <meta name="theme-color" content="#F9FFF6">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script>
+    // Colourways from Figma: [background, logo + footer]. A different one on every load.
+    (function () {
+      var colourways = [
+        ['#F9FFF6', '#A7A7A7'], // Eggshell / South Vancouver
+        ['#3F5E80', '#FFFFFF'], // Slate
+        ['#547A10', '#FFFFFF'], // Green
+        ['#D0C68F', '#FFFFFF'], // Copenhagen
+        ['#D9D9D9', '#FFFFFF'], // Fleur
+        ['#8D2B13', '#FFFFFF']  // Brick
+      ];
+      var last = -1;
+      try { last = parseInt(localStorage.getItem('pef-colourway'), 10); } catch (e) {}
+      var i;
+      do { i = Math.floor(Math.random() * colourways.length); } while (i === last && colourways.length > 1);
+      try { localStorage.setItem('pef-colourway', i); } catch (e) {}
+      var root = document.documentElement.style;
+      root.setProperty('--bg', colourways[i][0]);
+      root.setProperty('--fg', colourways[i][1]);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', colourways[i][0]);
+    })();
+  </script>
   <style>
     :root {
-      --eggshell: #F9FFF6;
-      --south-vancouver: #A7A7A7;
+      --bg: #F9FFF6;
+      --fg: #A7A7A7;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; }
     body {
-      background: var(--eggshell);
-      color: var(--south-vancouver);
+      background: var(--bg);
+      color: var(--fg);
       font-family: "ES Allianz", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-weight: 500;
       min-height: 100vh;
@@ -26,7 +48,13 @@
       position: relative;
     }
     h1 { width: min(1403px, 97.43vw); line-height: 0; }
-    h1 img { width: 100%; height: auto; display: block; }
+    .logo {
+      display: block;
+      aspect-ratio: 1402.96 / 124.381;
+      background-color: currentColor;
+      -webkit-mask: url(/assets/logo-desktop.svg) center / contain no-repeat;
+      mask: url(/assets/logo-desktop.svg) center / contain no-repeat;
+    }
     footer {
       position: absolute;
       left: 0; right: 0;
@@ -38,17 +66,17 @@
     }
     @media (max-width: 767px) {
       h1 { width: min(359px, 91.94vw); }
+      .logo {
+        aspect-ratio: 358.563 / 31.789;
+        -webkit-mask-image: url(/assets/logo-mobile.svg);
+        mask-image: url(/assets/logo-mobile.svg);
+      }
       .desktop-only { display: none; }
     }
   </style>
 </head>
 <body>
-  <h1>
-    <picture>
-      <source media="(max-width: 767px)" srcset="/assets/logo-mobile.svg">
-      <img src="/assets/logo-desktop.svg" alt="Public Eye Films" width="1403" height="124">
-    </picture>
-  </h1>
+  <h1><span class="logo" role="img" aria-label="Public Eye Films"></span></h1>
   <footer>Public Eye Films <span class="desktop-only">Inc. </span>2026</footer>
 </body>
 </html>
